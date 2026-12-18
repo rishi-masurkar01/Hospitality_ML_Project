@@ -1,0 +1,502 @@
+{
+  "dataset": {
+    "name": "Hotel Booking Demand Dataset (Antonio, de Almeida, & Nunes, 2019)",
+    "paper_doi": "https://doi.org/10.1016/j.dib.2018.11.126",
+    "file": "data/hotel_booking_demand.csv",
+    "sha256": "7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06",
+    "overall_cancel_or_noshow_pct": 37.26,
+    "status_canceled_count": 42982,
+    "status_canceled_pct": 36.25,
+    "status_noshow_count": 1193,
+    "status_noshow_pct": 1.01,
+    "status_checkout_count": 74388,
+    "non_refund_canceled_count": 14459,
+    "non_refund_noshow_count": 34,
+    "non_refund_checkout_count": 93,
+    "overall_adr_eur": 102.48,
+    "overall_stay_value_eur": 360.22,
+    "overall_repeat_pct": 2.95
+  },
+  "cleaning_audit": {
+    "raw_rows": 119390,
+    "missing_children_imputed": 4,
+    "missing_country_imputed_raw": 488,
+    "missing_country_cleaned": 473,
+    "null_agent_not_applicable": 16340,
+    "null_company_not_applicable": 112593,
+    "dropped_zero_guest": 180,
+    "dropped_zero_night": 645,
+    "dropped_bad_adr": 2,
+    "cleaned_rows": 118563,
+    "retained_pct": 99.31,
+    "zero_adr_retained": 1165,
+    "city_hotel_rows": 78898,
+    "resort_hotel_rows": 39665
+  },
+  "guest_story_groups": [
+    {
+      "group": "Short-Notice Weekday Stays",
+      "count": 10911,
+      "share_pct": 9.2,
+      "adr_mean": 86.6,
+      "nights_mean": 1.48,
+      "stay_value_mean": 131.59,
+      "lead_median": 1.0,
+      "cancel_pct": 9.17,
+      "cancel_excl_nr_count": 10838,
+      "cancel_excl_nr_pct": 8.66,
+      "no_deposit_count": 10835,
+      "no_deposit_cancel_pct": 8.66,
+      "refundable_count": 3,
+      "refundable_cancel_pct": 33.33,
+      "non_refund_pct": 0.67,
+      "repeat_pct": 14.01,
+      "gross_share_pct": 3.36,
+      "realized_share_pct": 4.97,
+      "realized_incl_nr_share_pct": 4.38
+    },
+    {
+      "group": "Thoughtful Planners (2+ Requests)",
+      "count": 12133,
+      "share_pct": 10.23,
+      "adr_mean": 114.94,
+      "nights_mean": 3.99,
+      "stay_value_mean": 458.78,
+      "lead_median": 73.0,
+      "cancel_pct": 22.99,
+      "cancel_excl_nr_count": 12132,
+      "cancel_excl_nr_pct": 22.99,
+      "no_deposit_count": 12128,
+      "no_deposit_cancel_pct": 22.96,
+      "refundable_count": 4,
+      "refundable_cancel_pct": 100.0,
+      "non_refund_pct": 0.01,
+      "repeat_pct": 2.65,
+      "gross_share_pct": 13.03,
+      "realized_share_pct": 16.32,
+      "realized_incl_nr_share_pct": 14.33
+    },
+    {
+      "group": "High-Value Families (With Kids)",
+      "count": 9293,
+      "share_pct": 7.84,
+      "adr_mean": 155.08,
+      "nights_mean": 3.95,
+      "stay_value_mean": 622.51,
+      "lead_median": 63.0,
+      "cancel_pct": 35.07,
+      "cancel_excl_nr_count": 9287,
+      "cancel_excl_nr_pct": 35.06,
+      "no_deposit_count": 9283,
+      "no_deposit_cancel_pct": 35.04,
+      "refundable_count": 4,
+      "refundable_cancel_pct": 75.0,
+      "non_refund_pct": 0.06,
+      "repeat_pct": 0.9,
+      "gross_share_pct": 13.55,
+      "realized_share_pct": 12.9,
+      "realized_incl_nr_share_pct": 11.33
+    },
+    {
+      "group": "Long-Lead, No-Request Bookings (90+ Days)",
+      "count": 31095,
+      "share_pct": 26.23,
+      "adr_mean": 91.63,
+      "nights_mean": 3.67,
+      "stay_value_mean": 338.81,
+      "lead_median": 186.0,
+      "cancel_pct": 63.91,
+      "cancel_excl_nr_count": 19529,
+      "cancel_excl_nr_pct": 42.78,
+      "no_deposit_count": 19420,
+      "no_deposit_cancel_pct": 42.94,
+      "refundable_count": 109,
+      "refundable_cancel_pct": 15.6,
+      "non_refund_pct": 37.2,
+      "repeat_pct": 0.83,
+      "gross_share_pct": 24.67,
+      "realized_share_pct": 16.48,
+      "realized_incl_nr_share_pct": 24.14
+    },
+    {
+      "group": "Other Everyday Stays",
+      "count": 55131,
+      "share_pct": 46.5,
+      "adr_mean": 100.13,
+      "nights_mean": 3.5,
+      "stay_value_mean": 351.64,
+      "lead_median": 44.0,
+      "cancel_pct": 31.3,
+      "cancel_excl_nr_count": 52191,
+      "cancel_excl_nr_pct": 27.48,
+      "no_deposit_count": 52149,
+      "no_deposit_cancel_pct": 27.48,
+      "refundable_count": 42,
+      "refundable_cancel_pct": 26.19,
+      "non_refund_pct": 5.33,
+      "repeat_pct": 2.37,
+      "gross_share_pct": 45.39,
+      "realized_share_pct": 49.34,
+      "realized_incl_nr_share_pct": 45.81
+    }
+  ],
+  "monthly_trends": [
+    {
+      "month": "January",
+      "month_short": "Jan",
+      "hotel": "City Hotel",
+      "avg_monthly_bookings": 1856.0,
+      "mean_adr": 83.16,
+      "cancel_pct": 39.84
+    },
+    {
+      "month": "January",
+      "month_short": "Jan",
+      "hotel": "Resort Hotel",
+      "avg_monthly_bookings": 1079.5,
+      "mean_adr": 50.24,
+      "cancel_pct": 15.01
+    },
+    {
+      "month": "February",
+      "month_short": "Feb",
+      "hotel": "City Hotel",
+      "avg_monthly_bookings": 2458.5,
+      "mean_adr": 85.9,
+      "cancel_pct": 38.5
+    },
+    {
+      "month": "February",
+      "month_short": "Feb",
+      "hotel": "Resort Hotel",
+      "avg_monthly_bookings": 1540.5,
+      "mean_adr": 55.57,
+      "cancel_pct": 25.74
+    },
+    {
+      "month": "March",
+      "month_short": "Mar",
+      "hotel": "City Hotel",
+      "avg_monthly_bookings": 3205.0,
+      "mean_adr": 92.48,
+      "cancel_pct": 37.18
+    },
+    {
+      "month": "March",
+      "month_short": "Mar",
+      "hotel": "Resort Hotel",
+      "avg_monthly_bookings": 1652.0,
+      "mean_adr": 58.08,
+      "cancel_pct": 23.06
+    },
+    {
+      "month": "April",
+      "month_short": "Apr",
+      "hotel": "City Hotel",
+      "avg_monthly_bookings": 3729.0,
+      "mean_adr": 111.56,
+      "cancel_pct": 46.37
+    },
+    {
+      "month": "April",
+      "month_short": "Apr",
+      "hotel": "Resort Hotel",
+      "avg_monthly_bookings": 1793.5,
+      "mean_adr": 78.33,
+      "cancel_pct": 29.47
+    },
+    {
+      "month": "May",
+      "month_short": "May",
+      "hotel": "City Hotel",
+      "avg_monthly_bookings": 4092.0,
+      "mean_adr": 122.32,
+      "cancel_pct": 44.62
+    },
+    {
+      "month": "May",
+      "month_short": "May",
+      "hotel": "Resort Hotel",
+      "avg_monthly_bookings": 1760.0,
+      "mean_adr": 79.63,
+      "cancel_pct": 29.06
+    },
+    {
+      "month": "June",
+      "month_short": "Jun",
+      "hotel": "City Hotel",
+      "avg_monthly_bookings": 3937.0,
+      "mean_adr": 119.35,
+      "cancel_pct": 44.78
+    },
+    {
+      "month": "June",
+      "month_short": "Jun",
+      "hotel": "Resort Hotel",
+      "avg_monthly_bookings": 1508.5,
+      "mean_adr": 111.47,
+      "cancel_pct": 33.34
+    },
+    {
+      "month": "July",
+      "month_short": "Jul",
+      "hotel": "City Hotel",
+      "avg_monthly_bookings": 2684.67,
+      "mean_adr": 111.18,
+      "cancel_pct": 40.99
+    },
+    {
+      "month": "July",
+      "month_short": "Jul",
+      "hotel": "Resort Hotel",
+      "avg_monthly_bookings": 1510.67,
+      "mean_adr": 156.59,
+      "cancel_pct": 31.66
+    },
+    {
+      "month": "August",
+      "month_short": "Aug",
+      "hotel": "City Hotel",
+      "avg_monthly_bookings": 2984.0,
+      "mean_adr": 115.05,
+      "cancel_pct": 40.21
+    },
+    {
+      "month": "August",
+      "month_short": "Aug",
+      "hotel": "Resort Hotel",
+      "avg_monthly_bookings": 1620.0,
+      "mean_adr": 188.1,
+      "cancel_pct": 33.68
+    },
+    {
+      "month": "September",
+      "month_short": "Sep",
+      "hotel": "City Hotel",
+      "avg_monthly_bookings": 3688.5,
+      "mean_adr": 110.34,
+      "cancel_pct": 42.13
+    },
+    {
+      "month": "September",
+      "month_short": "Sep",
+      "hotel": "Resort Hotel",
+      "avg_monthly_bookings": 1550.0,
+      "mean_adr": 93.49,
+      "cancel_pct": 32.45
+    },
+    {
+      "month": "October",
+      "month_short": "Oct",
+      "hotel": "City Hotel",
+      "avg_monthly_bookings": 3777.0,
+      "mean_adr": 100.65,
+      "cancel_pct": 43.26
+    },
+    {
+      "month": "October",
+      "month_short": "Oct",
+      "hotel": "Resort Hotel",
+      "avg_monthly_bookings": 1755.0,
+      "mean_adr": 62.89,
+      "cancel_pct": 27.83
+    },
+    {
+      "month": "November",
+      "month_short": "Nov",
+      "hotel": "City Hotel",
+      "avg_monthly_bookings": 2154.5,
+      "mean_adr": 88.93,
+      "cancel_pct": 38.52
+    },
+    {
+      "month": "November",
+      "month_short": "Nov",
+      "hotel": "Resort Hotel",
+      "avg_monthly_bookings": 1201.5,
+      "mean_adr": 48.96,
+      "cancel_pct": 19.14
+    },
+    {
+      "month": "December",
+      "month_short": "Dec",
+      "hotel": "City Hotel",
+      "avg_monthly_bookings": 2048.5,
+      "mean_adr": 89.58,
+      "cancel_pct": 42.4
+    },
+    {
+      "month": "December",
+      "month_short": "Dec",
+      "hotel": "Resort Hotel",
+      "avg_monthly_bookings": 1296.0,
+      "mean_adr": 70.46,
+      "cancel_pct": 24.31
+    }
+  ],
+  "lead_time_cliff": [
+    {
+      "bucket": "0\u20137 Days (Same Week)",
+      "count": 19246,
+      "cancel_all_pct": 9.73,
+      "cancel_excl_nr_pct": 9.25,
+      "non_refund_pct": 0.63
+    },
+    {
+      "bucket": "8\u201330 Days (1\u20134 Weeks)",
+      "count": 18848,
+      "cancel_all_pct": 28.0,
+      "cancel_excl_nr_pct": 26.15,
+      "non_refund_pct": 2.62
+    },
+    {
+      "bucket": "31\u201390 Days (1\u20133 Months)",
+      "count": 29436,
+      "cancel_all_pct": 37.83,
+      "cancel_excl_nr_pct": 32.32,
+      "non_refund_pct": 8.17
+    },
+    {
+      "bucket": "91\u2013180 Days (3\u20136 Months)",
+      "count": 26384,
+      "cancel_all_pct": 44.79,
+      "cancel_excl_nr_pct": 34.87,
+      "non_refund_pct": 15.49
+    },
+    {
+      "bucket": "181+ Days (6+ Months)",
+      "count": 24649,
+      "cancel_all_pct": 57.09,
+      "cancel_excl_nr_pct": 38.44,
+      "non_refund_pct": 30.34
+    }
+  ],
+  "special_requests_signal": [
+    {
+      "requests": "0 Requests",
+      "count": 69798,
+      "share_pct": 58.87,
+      "cancel_pct": 48.02,
+      "stay_value_mean": 320.82,
+      "adr_mean": 95.58
+    },
+    {
+      "requests": "1 Request",
+      "count": 33005,
+      "share_pct": 27.84,
+      "cancel_pct": 22.14,
+      "stay_value_mean": 396.3,
+      "adr_mean": 109.16
+    },
+    {
+      "requests": "2 Requests",
+      "count": 12894,
+      "share_pct": 10.88,
+      "cancel_pct": 22.22,
+      "stay_value_mean": 447.43,
+      "adr_mean": 117.68
+    },
+    {
+      "requests": "3+ Requests",
+      "count": 2866,
+      "share_pct": 2.42,
+      "cancel_pct": 16.85,
+      "stay_value_mean": 512.04,
+      "adr_mean": 125.17
+    }
+  ],
+  "deposit_type_audit": [
+    {
+      "deposit_type": "No Deposit",
+      "count": 103815,
+      "share_pct": 87.56,
+      "cancel_pct": 28.56
+    },
+    {
+      "deposit_type": "Refundable",
+      "count": 162,
+      "share_pct": 0.14,
+      "cancel_pct": 22.22
+    },
+    {
+      "deposit_type": "Non Refund",
+      "count": 14586,
+      "share_pct": 12.3,
+      "cancel_pct": 99.36
+    }
+  ],
+  "heatmap_cancel_rates_pct": {
+    "0\u20137 Days\n(Same Week)": {
+      "Direct": 8.1,
+      "Corporate": 8.8,
+      "Online TA": 9.6,
+      "Offline TA/TO": 12.0,
+      "Groups": 17.2
+    },
+    "8\u201330 Days\n(1\u20134 Weeks)": {
+      "Direct": 19.5,
+      "Corporate": 17.4,
+      "Online TA": 32.2,
+      "Offline TA/TO": 20.4,
+      "Groups": 34.5
+    },
+    "31\u201390 Days\n(1\u20133 Months)": {
+      "Direct": 20.7,
+      "Corporate": 39.3,
+      "Online TA": 39.8,
+      "Offline TA/TO": 29.4,
+      "Groups": 52.4
+    },
+    "91\u2013180 Days\n(3\u20136 Months)": {
+      "Direct": 19.4,
+      "Corporate": 57.0,
+      "Online TA": 44.7,
+      "Offline TA/TO": 38.5,
+      "Groups": 63.7
+    },
+    "181+ Days\n(6+ Months)": {
+      "Direct": 26.5,
+      "Corporate": 48.9,
+      "Online TA": 53.6,
+      "Offline TA/TO": 46.2,
+      "Groups": 71.6
+    }
+  },
+  "heatmap_counts": {
+    "0\u20137 Days\n(Same Week)": {
+      "Direct": 5135,
+      "Corporate": 2694,
+      "Online TA": 8161,
+      "Offline TA/TO": 1924,
+      "Groups": 663
+    },
+    "8\u201330 Days\n(1\u20134 Weeks)": {
+      "Direct": 2288,
+      "Corporate": 1355,
+      "Online TA": 10862,
+      "Offline TA/TO": 2602,
+      "Groups": 1550
+    },
+    "31\u201390 Days\n(1\u20133 Months)": {
+      "Direct": 2363,
+      "Corporate": 872,
+      "Online TA": 16397,
+      "Offline TA/TO": 5798,
+      "Groups": 3940
+    },
+    "91\u2013180 Days\n(3\u20136 Months)": {
+      "Direct": 1813,
+      "Corporate": 263,
+      "Online TA": 13219,
+      "Offline TA/TO": 6528,
+      "Groups": 4543
+    },
+    "181+ Days\n(6+ Months)": {
+      "Direct": 850,
+      "Corporate": 47,
+      "Online TA": 7490,
+      "Offline TA/TO": 7196,
+      "Groups": 9062
+    }
+  }
+}
