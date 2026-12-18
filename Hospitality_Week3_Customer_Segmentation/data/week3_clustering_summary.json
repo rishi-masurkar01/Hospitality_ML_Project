@@ -1,0 +1,780 @@
+{
+  "dataset": {
+    "name": "Hotel Booking Demand Dataset (Antonio, de Almeida, & Nunes, 2019)",
+    "source_url": "https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv",
+    "paper_doi": "https://doi.org/10.1016/j.dib.2018.11.126",
+    "file": "data/hotel_booking_demand.csv",
+    "sha256": "7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06",
+    "size_bytes": 16855599,
+    "overall_cancellation_rate_pct": 37.26,
+    "overall_adr_mean": 102.48,
+    "overall_spend_mean": 360.22,
+    "total_gross_revenue_eur": 42708813.15,
+    "total_realized_revenue_eur": 25986976.03
+  },
+  "cleaning_audit": {
+    "raw_rows": 119390,
+    "raw_cols": 32,
+    "raw_missing": {
+      "children": 4,
+      "country": 488,
+      "agent": 16340,
+      "company": 112593
+    },
+    "removed_zero_guests": 180,
+    "removed_zero_nights": 645,
+    "removed_neg_adr": 1,
+    "removed_extreme_adr": 1,
+    "cleaned_rows": 118563,
+    "retention_pct": 99.31,
+    "exact_duplicate_rows": 31926,
+    "deduplicated_rows": 86637,
+    "zero_adr_rows": 1165,
+    "adr_winsor_995_cap": 275.0,
+    "skew_before": {
+      "lead_time": 1.341,
+      "total_nights": 3.222,
+      "adr": 1.085
+    },
+    "skew_after": {
+      "lead_time_log": -0.88,
+      "total_nights_log": 0.458,
+      "adr_winsor": 0.946
+    },
+    "cleaned_missing_country_rows": 473,
+    "duplicate_copy_market_segment_top3_pct": {
+      "Groups": 46.6,
+      "Offline TA/TO": 32.3,
+      "Online TA": 15.2
+    },
+    "duplicate_copy_customer_type_group_pct": 0.1
+  },
+  "features": [
+    "lead_time_log",
+    "total_nights_log",
+    "weekend_ratio",
+    "adr_winsor",
+    "special_requests",
+    "party_size_cap",
+    "is_domestic_prt"
+  ],
+  "selected_k": 6,
+  "k_diagnostics": [
+    {
+      "k": 2,
+      "inertia": 686523.8,
+      "silhouette_mean": 0.1763,
+      "silhouette_sd": 0.0007,
+      "calinski_harabasz": 24767.9,
+      "davies_bouldin": 2.0534,
+      "min_cluster_pct": 44.45,
+      "max_cluster_pct": 55.55,
+      "runtime_s": 12.15
+    },
+    {
+      "k": 3,
+      "inertia": 604830.0,
+      "silhouette_mean": 0.1871,
+      "silhouette_sd": 0.002,
+      "calinski_harabasz": 22063.4,
+      "davies_bouldin": 1.8929,
+      "min_cluster_pct": 16.64,
+      "max_cluster_pct": 46.98,
+      "runtime_s": 10.38
+    },
+    {
+      "k": 4,
+      "inertia": 532464.4,
+      "silhouette_mean": 0.1916,
+      "silhouette_sd": 0.0018,
+      "calinski_harabasz": 22078.9,
+      "davies_bouldin": 1.6797,
+      "min_cluster_pct": 14.97,
+      "max_cluster_pct": 40.28,
+      "runtime_s": 8.64
+    },
+    {
+      "k": 5,
+      "inertia": 481775.0,
+      "silhouette_mean": 0.2041,
+      "silhouette_sd": 0.002,
+      "calinski_harabasz": 21419.7,
+      "davies_bouldin": 1.5412,
+      "min_cluster_pct": 8.55,
+      "max_cluster_pct": 37.22,
+      "runtime_s": 9.85
+    },
+    {
+      "k": 6,
+      "inertia": 439438.1,
+      "silhouette_mean": 0.2122,
+      "silhouette_sd": 0.0014,
+      "calinski_harabasz": 21070.9,
+      "davies_bouldin": 1.4454,
+      "min_cluster_pct": 7.64,
+      "max_cluster_pct": 33.31,
+      "runtime_s": 9.27
+    },
+    {
+      "k": 7,
+      "inertia": 412145.0,
+      "silhouette_mean": 0.1937,
+      "silhouette_sd": 0.0019,
+      "calinski_harabasz": 20030.3,
+      "davies_bouldin": 1.4666,
+      "min_cluster_pct": 7.13,
+      "max_cluster_pct": 24.26,
+      "runtime_s": 11.29
+    },
+    {
+      "k": 8,
+      "inertia": 388921.9,
+      "silhouette_mean": 0.1904,
+      "silhouette_sd": 0.0016,
+      "calinski_harabasz": 19205.2,
+      "davies_bouldin": 1.4898,
+      "min_cluster_pct": 6.71,
+      "max_cluster_pct": 23.43,
+      "runtime_s": 10.3
+    },
+    {
+      "k": 9,
+      "inertia": 372192.2,
+      "silhouette_mean": 0.1821,
+      "silhouette_sd": 0.0022,
+      "calinski_harabasz": 18225.9,
+      "davies_bouldin": 1.5444,
+      "min_cluster_pct": 5.75,
+      "max_cluster_pct": 14.54,
+      "runtime_s": 10.3
+    }
+  ],
+  "algorithm_comparison": {
+    "kmeans_full": {
+      "scope": "Full (n = 118,563)",
+      "silhouette": 0.2122,
+      "calinski_harabasz": 21070.9,
+      "davies_bouldin": 1.4454,
+      "ari_vs_kmeans": 1.0,
+      "runtime_s": 9.27
+    },
+    "gmm_full": {
+      "scope": "Full (n = 118,563)",
+      "silhouette": 0.13,
+      "calinski_harabasz": 10062.3,
+      "davies_bouldin": 3.7689,
+      "ari_vs_kmeans": 0.3791,
+      "runtime_s": 9.7
+    },
+    "ward_sample": {
+      "scope": "Random Sample (n = 5,000)",
+      "silhouette": 0.1916,
+      "calinski_harabasz": 760.5,
+      "davies_bouldin": 1.4995,
+      "ari_vs_kmeans": 0.733,
+      "runtime_s": 1.06
+    },
+    "kmeans_sample_for_ward_parity": {
+      "scope": "Random Sample (n = 5,000)",
+      "silhouette": 0.2135,
+      "calinski_harabasz": 893.8,
+      "davies_bouldin": 1.438
+    },
+    "robust_scaler_kmeans": {
+      "scope": "Full (n = 118,563)",
+      "silhouette": 0.1851,
+      "davies_bouldin": 1.4725,
+      "ari_vs_standard_kmeans": 0.4331
+    }
+  },
+  "stability_audit": {
+    "multi_seed_10_runs_mean_ari": 0.999,
+    "multi_seed_10_runs_min_ari": 0.9979,
+    "subsample_80pct_5_runs_mean_ari": 0.9966,
+    "subsample_80pct_5_runs_min_ari": 0.9961,
+    "deduplicated_rows": 86637,
+    "deduplicated_ari_vs_full": 0.9131,
+    "deduplicated_silhouette": 0.2052
+  },
+  "pca": {
+    "explained_variance_pct": [
+      26.46,
+      17.77
+    ],
+    "cumulative_variance_pct": 44.23,
+    "loadings": {
+      "PC1": {
+        "lead_time_log": 0.277,
+        "total_nights_log": 0.412,
+        "weekend_ratio": 0.12,
+        "adr_winsor": 0.464,
+        "special_requests": 0.342,
+        "party_size_cap": 0.51,
+        "is_domestic_prt": -0.384
+      },
+      "PC2": {
+        "lead_time_log": 0.659,
+        "total_nights_log": 0.525,
+        "weekend_ratio": 0.075,
+        "adr_winsor": -0.348,
+        "special_requests": -0.354,
+        "party_size_cap": -0.167,
+        "is_domestic_prt": 0.106
+      }
+    }
+  },
+  "ward_cut_distance": 55.2,
+  "segments": [
+    {
+      "code": "S1",
+      "name": "Core International Leisure",
+      "count": 39491,
+      "share_pct": 33.31,
+      "revenue_share_pct": 36.51,
+      "realized_revenue_share_pct": 43.95,
+      "realized_vs_gross_shift_pp": 7.44,
+      "lead_time_median": 94.0,
+      "lead_time_mean": 118.7,
+      "nights_mean": 4.32,
+      "weekend_ratio_pct": 24.8,
+      "adr_mean": 94.32,
+      "adr_median": 91.8,
+      "total_spend_mean": 394.86,
+      "special_requests_mean": 0.41,
+      "booking_changes_mean": 0.25,
+      "party_size_mean": 1.89,
+      "has_children_pct": 2.0,
+      "domestic_prt_pct": 0.02,
+      "repeated_guest_pct": 0.29,
+      "resort_hotel_pct": 31.6,
+      "city_hotel_pct": 68.4,
+      "cancellation_rate_pct": 24.52,
+      "top_market_segments": {
+        "Online TA": 54.3,
+        "Offline TA/TO": 24.7,
+        "Groups": 12.7
+      },
+      "top_countries": {
+        "GBR": 20.2,
+        "FRA": 15.3,
+        "DEU": 12.3
+      },
+      "z_centroid": {
+        "lead_time_log": 0.333,
+        "total_nights_log": 0.433,
+        "weekend_ratio": -0.022,
+        "adr_winsor": -0.171,
+        "special_requests": -0.205,
+        "party_size_cap": -0.119,
+        "is_domestic_prt": -0.824
+      }
+    },
+    {
+      "code": "S2",
+      "name": "Domestic Advance Groups & Agencies",
+      "count": 28801,
+      "share_pct": 24.29,
+      "revenue_share_pct": 20.2,
+      "realized_revenue_share_pct": 8.59,
+      "realized_vs_gross_shift_pp": -11.61,
+      "lead_time_median": 141.0,
+      "lead_time_mean": 170.2,
+      "nights_mean": 3.34,
+      "weekend_ratio_pct": 19.9,
+      "adr_mean": 88.37,
+      "adr_median": 85.0,
+      "total_spend_mean": 299.57,
+      "special_requests_mean": 0.14,
+      "booking_changes_mean": 0.12,
+      "party_size_mean": 1.83,
+      "has_children_pct": 1.1,
+      "domestic_prt_pct": 100.0,
+      "repeated_guest_pct": 1.56,
+      "resort_hotel_pct": 25.4,
+      "city_hotel_pct": 74.6,
+      "cancellation_rate_pct": 76.26,
+      "top_market_segments": {
+        "Groups": 44.1,
+        "Offline TA/TO": 33.1,
+        "Online TA": 15.6
+      },
+      "top_countries": {
+        "PRT": 100.0
+      },
+      "z_centroid": {
+        "lead_time_log": 0.598,
+        "total_nights_log": 0.005,
+        "weekend_ratio": -0.2,
+        "adr_winsor": -0.298,
+        "special_requests": -0.549,
+        "party_size_cap": -0.21,
+        "is_domestic_prt": 1.214
+      }
+    },
+    {
+      "code": "S3",
+      "name": "Last-Minute Weekday (Business-Leaning)",
+      "count": 16862,
+      "share_pct": 14.22,
+      "revenue_share_pct": 4.97,
+      "realized_revenue_share_pct": 6.91,
+      "realized_vs_gross_shift_pp": 1.94,
+      "lead_time_median": 3.0,
+      "lead_time_mean": 7.3,
+      "nights_mean": 1.53,
+      "weekend_ratio_pct": 3.4,
+      "adr_mean": 83.03,
+      "adr_median": 79.0,
+      "total_spend_mean": 125.92,
+      "special_requests_mean": 0.44,
+      "booking_changes_mean": 0.21,
+      "party_size_mean": 1.54,
+      "has_children_pct": 2.0,
+      "domestic_prt_pct": 59.86,
+      "repeated_guest_pct": 12.47,
+      "resort_hotel_pct": 44.0,
+      "city_hotel_pct": 56.0,
+      "cancellation_rate_pct": 14.58,
+      "top_market_segments": {
+        "Online TA": 38.5,
+        "Direct": 23.7,
+        "Corporate": 18.8
+      },
+      "top_countries": {
+        "PRT": 59.9,
+        "ESP": 8.4,
+        "FRA": 5.3
+      },
+      "z_centroid": {
+        "lead_time_log": -1.518,
+        "total_nights_log": -1.034,
+        "weekend_ratio": -0.787,
+        "adr_winsor": -0.412,
+        "special_requests": -0.166,
+        "party_size_cap": -0.665,
+        "is_domestic_prt": 0.396
+      }
+    },
+    {
+      "code": "S4",
+      "name": "High-Touch Experience Seekers",
+      "count": 12468,
+      "share_pct": 10.52,
+      "revenue_share_pct": 13.73,
+      "realized_revenue_share_pct": 17.21,
+      "realized_vs_gross_shift_pp": 3.48,
+      "lead_time_median": 77.0,
+      "lead_time_mean": 102.0,
+      "nights_mean": 4.18,
+      "weekend_ratio_pct": 24.9,
+      "adr_mean": 113.8,
+      "adr_median": 110.0,
+      "total_spend_mean": 470.4,
+      "special_requests_mean": 2.24,
+      "booking_changes_mean": 0.29,
+      "party_size_mean": 2.13,
+      "has_children_pct": 11.9,
+      "domestic_prt_pct": 19.93,
+      "repeated_guest_pct": 1.76,
+      "resort_hotel_pct": 36.1,
+      "city_hotel_pct": 63.9,
+      "cancellation_rate_pct": 22.64,
+      "top_market_segments": {
+        "Online TA": 82.2,
+        "Direct": 9.5,
+        "Offline TA/TO": 6.6
+      },
+      "top_countries": {
+        "PRT": 19.9,
+        "GBR": 13.5,
+        "FRA": 11.9
+      },
+      "z_centroid": {
+        "lead_time_log": 0.172,
+        "total_nights_log": 0.365,
+        "weekend_ratio": -0.019,
+        "adr_winsor": 0.244,
+        "special_requests": 2.108,
+        "party_size_cap": 0.249,
+        "is_domestic_prt": -0.418
+      }
+    },
+    {
+      "code": "S5",
+      "name": "Premium Families & Multi-Guest",
+      "count": 11885,
+      "share_pct": 10.02,
+      "revenue_share_pct": 21.16,
+      "realized_revenue_share_pct": 19.21,
+      "realized_vs_gross_shift_pp": -1.95,
+      "lead_time_median": 65.0,
+      "lead_time_mean": 86.6,
+      "nights_mean": 4.07,
+      "weekend_ratio_pct": 24.1,
+      "adr_mean": 185.31,
+      "adr_median": 182.75,
+      "total_spend_mean": 760.26,
+      "special_requests_mean": 0.66,
+      "booking_changes_mean": 0.32,
+      "party_size_mean": 3.18,
+      "has_children_pct": 50.6,
+      "domestic_prt_pct": 23.91,
+      "repeated_guest_pct": 0.61,
+      "resort_hotel_pct": 42.8,
+      "city_hotel_pct": 57.2,
+      "cancellation_rate_pct": 41.67,
+      "top_market_segments": {
+        "Online TA": 76.7,
+        "Direct": 16.6,
+        "Offline TA/TO": 5.4
+      },
+      "top_countries": {
+        "PRT": 23.9,
+        "ESP": 13.9,
+        "FRA": 10.3
+      },
+      "z_centroid": {
+        "lead_time_log": 0.042,
+        "total_nights_log": 0.31,
+        "weekend_ratio": -0.048,
+        "adr_winsor": 1.737,
+        "special_requests": 0.107,
+        "party_size_cap": 1.833,
+        "is_domestic_prt": -0.337
+      }
+    },
+    {
+      "code": "S6",
+      "name": "Short-Notice Weekend Getaways",
+      "count": 9056,
+      "share_pct": 7.64,
+      "revenue_share_pct": 3.43,
+      "realized_revenue_share_pct": 4.12,
+      "realized_vs_gross_shift_pp": 0.7,
+      "lead_time_median": 12.0,
+      "lead_time_mean": 41.8,
+      "nights_mean": 1.69,
+      "weekend_ratio_pct": 89.6,
+      "adr_mean": 94.86,
+      "adr_median": 90.0,
+      "total_spend_mean": 161.6,
+      "special_requests_mean": 0.5,
+      "booking_changes_mean": 0.18,
+      "party_size_mean": 1.76,
+      "has_children_pct": 3.7,
+      "domestic_prt_pct": 40.99,
+      "repeated_guest_pct": 5.94,
+      "resort_hotel_pct": 31.8,
+      "city_hotel_pct": 68.2,
+      "cancellation_rate_pct": 25.33,
+      "top_market_segments": {
+        "Online TA": 47.8,
+        "Direct": 15.5,
+        "Offline TA/TO": 15.2
+      },
+      "top_countries": {
+        "PRT": 41.0,
+        "ESP": 8.6,
+        "FRA": 8.1
+      },
+      "z_centroid": {
+        "lead_time_log": -0.818,
+        "total_nights_log": -0.89,
+        "weekend_ratio": 2.286,
+        "adr_winsor": -0.16,
+        "special_requests": -0.094,
+        "party_size_cap": -0.321,
+        "is_domestic_prt": 0.011
+      }
+    }
+  ],
+  "total_runtime_s": 154.05,
+  "feature_correlations": {
+    "max_abs_pearson_r": 0.433,
+    "max_pair": [
+      "adr_winsor",
+      "party_size_cap"
+    ],
+    "matrix": {
+      "lead_time_log": {
+        "lead_time_log": 1.0,
+        "total_nights_log": 0.358,
+        "weekend_ratio": -0.005,
+        "adr_winsor": 0.031,
+        "special_requests": -0.031,
+        "party_size_cap": 0.146,
+        "is_domestic_prt": -0.03
+      },
+      "total_nights_log": {
+        "lead_time_log": 0.358,
+        "total_nights_log": 1.0,
+        "weekend_ratio": 0.096,
+        "adr_winsor": 0.094,
+        "special_requests": 0.092,
+        "party_size_cap": 0.171,
+        "is_domestic_prt": -0.203
+      },
+      "weekend_ratio": {
+        "lead_time_log": -0.005,
+        "total_nights_log": 0.096,
+        "weekend_ratio": 1.0,
+        "adr_winsor": 0.01,
+        "special_requests": 0.031,
+        "party_size_cap": 0.036,
+        "is_domestic_prt": -0.081
+      },
+      "adr_winsor": {
+        "lead_time_log": 0.031,
+        "total_nights_log": 0.094,
+        "weekend_ratio": 0.01,
+        "adr_winsor": 1.0,
+        "special_requests": 0.184,
+        "party_size_cap": 0.433,
+        "is_domestic_prt": -0.164
+      },
+      "special_requests": {
+        "lead_time_log": -0.031,
+        "total_nights_log": 0.092,
+        "weekend_ratio": 0.031,
+        "adr_winsor": 0.184,
+        "special_requests": 1.0,
+        "party_size_cap": 0.177,
+        "is_domestic_prt": -0.215
+      },
+      "party_size_cap": {
+        "lead_time_log": 0.146,
+        "total_nights_log": 0.171,
+        "weekend_ratio": 0.036,
+        "adr_winsor": 0.433,
+        "special_requests": 0.177,
+        "party_size_cap": 1.0,
+        "is_domestic_prt": -0.15
+      },
+      "is_domestic_prt": {
+        "lead_time_log": -0.03,
+        "total_nights_log": -0.203,
+        "weekend_ratio": -0.081,
+        "adr_winsor": -0.164,
+        "special_requests": -0.215,
+        "party_size_cap": -0.15,
+        "is_domestic_prt": 1.0
+      }
+    }
+  },
+  "ablation_without_domestic_prt": {
+    "features": [
+      "lead_time_log",
+      "total_nights_log",
+      "weekend_ratio",
+      "adr_winsor",
+      "special_requests",
+      "party_size_cap"
+    ],
+    "k": 6,
+    "silhouette_mean": 0.2047,
+    "silhouette_sd": 0.0019,
+    "davies_bouldin": 1.4236,
+    "ari_vs_7_feature_kmeans": 0.4701,
+    "cluster_shares_pct": [
+      33.06,
+      23.69,
+      13.69,
+      10.64,
+      10.41,
+      8.52
+    ]
+  },
+  "deposit_type_analysis": {
+    "overall_non_refund_rows": 14586,
+    "overall_non_refund_pct": 12.3,
+    "overall_non_refund_cancel_rate_pct": 99.36,
+    "by_segment": [
+      {
+        "code": "S1",
+        "no_deposit_pct": 98.79,
+        "non_refund_pct": 1.01,
+        "refundable_pct": 0.2,
+        "cancel_all_pct": 24.52,
+        "cancel_excl_nonrefund_pct": 23.87,
+        "est_realized_share_excl_canceled_pct": 43.95,
+        "est_realized_share_incl_nonrefund_pct": 38.98
+      },
+      {
+        "code": "S2",
+        "no_deposit_pct": 53.58,
+        "non_refund_pct": 46.27,
+        "refundable_pct": 0.15,
+        "cancel_all_pct": 76.26,
+        "cancel_excl_nonrefund_pct": 55.95,
+        "est_realized_share_excl_canceled_pct": 8.59,
+        "est_realized_share_incl_nonrefund_pct": 18.85
+      },
+      {
+        "code": "S3",
+        "no_deposit_pct": 98.26,
+        "non_refund_pct": 1.71,
+        "refundable_pct": 0.03,
+        "cancel_all_pct": 14.58,
+        "cancel_excl_nonrefund_pct": 13.2,
+        "est_realized_share_excl_canceled_pct": 6.91,
+        "est_realized_share_incl_nonrefund_pct": 6.18
+      },
+      {
+        "code": "S4",
+        "no_deposit_pct": 99.96,
+        "non_refund_pct": 0.01,
+        "refundable_pct": 0.03,
+        "cancel_all_pct": 22.64,
+        "cancel_excl_nonrefund_pct": 22.64,
+        "est_realized_share_excl_canceled_pct": 17.21,
+        "est_realized_share_incl_nonrefund_pct": 15.12
+      },
+      {
+        "code": "S5",
+        "no_deposit_pct": 99.68,
+        "non_refund_pct": 0.25,
+        "refundable_pct": 0.07,
+        "cancel_all_pct": 41.67,
+        "cancel_excl_nonrefund_pct": 41.54,
+        "est_realized_share_excl_canceled_pct": 19.21,
+        "est_realized_share_incl_nonrefund_pct": 16.95
+      },
+      {
+        "code": "S6",
+        "no_deposit_pct": 93.75,
+        "non_refund_pct": 5.97,
+        "refundable_pct": 0.28,
+        "cancel_all_pct": 25.33,
+        "cancel_excl_nonrefund_pct": 20.65,
+        "est_realized_share_excl_canceled_pct": 4.12,
+        "est_realized_share_incl_nonrefund_pct": 3.93
+      }
+    ]
+  },
+  "per_segment_silhouette": {
+    "S1": {
+      "mean": 0.2428,
+      "sd": 0.0017
+    },
+    "S2": {
+      "mean": 0.2836,
+      "sd": 0.0027
+    },
+    "S3": {
+      "mean": 0.1662,
+      "sd": 0.0037
+    },
+    "S4": {
+      "mean": 0.1543,
+      "sd": 0.0013
+    },
+    "S5": {
+      "mean": 0.0893,
+      "sd": 0.0021
+    },
+    "S6": {
+      "mean": 0.1751,
+      "sd": 0.004
+    }
+  },
+  "ward_top_merge_distances": {
+    "K=2": 100.87,
+    "K=3": 76.65,
+    "K=4": 74.81,
+    "K=5": 70.05,
+    "K=6": 56.22,
+    "K=7": 54.18,
+    "K=8": 45.32,
+    "K=9": 32.85
+  },
+  "sparse_binary_flags_test": [
+    {
+      "cluster_id": 0,
+      "count": 30509,
+      "share_pct": 25.73,
+      "repeat_guest_pct": 0.0,
+      "has_children_pct": 0.0
+    },
+    {
+      "cluster_id": 1,
+      "count": 37997,
+      "share_pct": 32.05,
+      "repeat_guest_pct": 0.0,
+      "has_children_pct": 0.0
+    },
+    {
+      "cluster_id": 2,
+      "count": 19397,
+      "share_pct": 16.36,
+      "repeat_guest_pct": 0.0,
+      "has_children_pct": 0.0
+    },
+    {
+      "cluster_id": 3,
+      "count": 17953,
+      "share_pct": 15.14,
+      "repeat_guest_pct": 0.0,
+      "has_children_pct": 0.1
+    },
+    {
+      "cluster_id": 4,
+      "count": 9217,
+      "share_pct": 7.77,
+      "repeat_guest_pct": 0.1,
+      "has_children_pct": 99.8
+    },
+    {
+      "cluster_id": 5,
+      "count": 3490,
+      "share_pct": 2.94,
+      "repeat_guest_pct": 100.0,
+      "has_children_pct": 2.2
+    }
+  ],
+  "dbscan_sample_test": {
+    "sample_n": 15000,
+    "results": [
+      {
+        "eps": 0.5,
+        "min_samples": 30,
+        "n_clusters": 34,
+        "noise_pct": 58.45,
+        "largest_cluster_pct": 5.04
+      },
+      {
+        "eps": 0.75,
+        "min_samples": 30,
+        "n_clusters": 34,
+        "noise_pct": 34.91,
+        "largest_cluster_pct": 13.36
+      },
+      {
+        "eps": 1.0,
+        "min_samples": 30,
+        "n_clusters": 17,
+        "noise_pct": 18.97,
+        "largest_cluster_pct": 19.55
+      },
+      {
+        "eps": 1.25,
+        "min_samples": 30,
+        "n_clusters": 20,
+        "noise_pct": 10.98,
+        "largest_cluster_pct": 19.9
+      }
+    ]
+  },
+  "gower_mixed_type_test": {
+    "sample_n": 2000,
+    "complete_linkage_ari_vs_kmeans": 0.3527,
+    "complete_linkage_cluster_shares_pct": [
+      30.85,
+      30.75,
+      25.75,
+      5.65,
+      5.55,
+      1.45
+    ],
+    "average_linkage_ari_vs_kmeans": 0.3897
+  }
+}

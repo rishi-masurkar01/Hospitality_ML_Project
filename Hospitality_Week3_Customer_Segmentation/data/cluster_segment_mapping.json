@@ -1,0 +1,37 @@
+{
+  "description": "Maps raw integer cluster IDs from data/final_kmeans_pipeline.joblib to semantic S1-S6 booking-level persona labels.",
+  "sklearn_version": "1.9.1",
+  "selected_k": 6,
+  "cluster_id_to_segment": {
+    "0": {
+      "code": "S3",
+      "name": "Last-Minute Weekday (Business-Leaning)",
+      "full": "S3: Last-Minute Weekday (Business-Leaning)"
+    },
+    "1": {
+      "code": "S2",
+      "name": "Domestic Advance Groups & Agencies",
+      "full": "S2: Domestic Advance Groups & Agencies"
+    },
+    "2": {
+      "code": "S5",
+      "name": "Premium Families & Multi-Guest",
+      "full": "S5: Premium Families & Multi-Guest"
+    },
+    "3": {
+      "code": "S4",
+      "name": "High-Touch Experience Seekers",
+      "full": "S4: High-Touch Experience Seekers"
+    },
+    "4": {
+      "code": "S6",
+      "name": "Short-Notice Weekend Getaways",
+      "full": "S6: Short-Notice Weekend Getaways"
+    },
+    "5": {
+      "code": "S1",
+      "name": "Core International Leisure",
+      "full": "S1: Core International Leisure"
+    }
+  }
+}
